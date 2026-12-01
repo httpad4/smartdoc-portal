@@ -1,8 +1,0 @@
-fastapi>=0.121,<1.0        # 0.121+ is required: it commits the database before the response is sent
-uvicorn[standard]>=0.30
-argon2-cffi>=23.1
-PyJWT>=2.8
-sqlglot>=25.0
-openpyxl>=3.1
-httpx>=0.27
-python-dotenv>=1.0

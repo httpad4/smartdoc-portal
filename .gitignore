@@ -6,3 +6,8 @@ __pycache__/
 node_modules/
 data/*
 !data/.gitkeep
+.env.example
+PROGRESS.txt
+PENDING_TASKS.txt
+requirements.txt
+requirements-dev.txt
