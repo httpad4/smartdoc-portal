@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scanned batches · SmartDoc</title>
+  <!-- Paths are relative to this page rather than /shared/... so the same files
+       resolve under FastAPI (/portal/ -> ../shared/) and under a static preview
+       server such as VS Code Live Server, whose document root may be different. -->
+  <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+  <script src="../shared/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../shared/css/fonts.css">
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal ">
+<div class="portal-shell">
+<header class="top-header">
+  <a href="index.html" class="top-brand" aria-label="SmartDoc Home"><span class="wordmark"><svg class="logo-mark" aria-hidden="true"><use href="../shared/img/icons.svg#logo"/></svg><span>Smart<em>Doc</em></span></span></a>
+  <div class="top-header-right">
+    <a class="account-avatar" href="settings.html" aria-label="Account settings" title="Account settings">
+      <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#user-circle"/></svg>
+    </a>
+    <button type="button" class="top-theme-toggle" id="quick-theme-toggle" data-act="theme" aria-label="Toggle color theme" title="Toggle color theme">
+      <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#theme"/></svg>
+    </button>
+    <span class="top-header-divider" aria-hidden="true"></span>
+    <button type="button" class="top-signout" data-act="signout">
+      <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#logout"/></svg>
+      <span>Sign out</span>
+    </button>
+  </div>
+</header>
+<div class="app app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="SmartDoc navigation">
+    <nav class="sidebar-nav" aria-label="Main">
+      <a class="nav-item" href="index.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-home"/></svg><span>Home</span></a>
+      <a class="nav-item" href="batches.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-batches"/></svg><span>Scanned batches</span></a>
+      <a class="nav-item" href="ledgers.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-ledgers"/></svg><span>Class ledgers</span></a>
+      <a class="nav-item" href="assistant.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#robot"/></svg><span>AI assistant</span></a>
+      <a class="nav-item" href="audit.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-audit"/></svg><span>Logs &amp; audit</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="nav-item" href="settings.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-settings"/></svg><span>Account settings</span></a>
+    </div>
+  </aside>
+  <main class="content main-workspace" id="content">
+    <header class="page-head"><div><h1>Scanned batches</h1>
+      <p class="muted">Review papers the scanner was not confident about.</p></div></header>
+    <section class="card" aria-label="Batches"><div class="table-wrap" id="batch-table"></div></section>
+    <section class="card" id="review" aria-live="polite" hidden></section>
+  </main>
+</div>
+<!-- Institutional Portal Footer (FR-28) -->
+<footer class="portal-footer" role="contentinfo">
+  <div class="portal-footer-inner">
+    <div class="portal-footer-top">
+      <div class="footer-brand-block">
+        <a href="index.html" class="footer-wordmark" aria-label="SmartDoc Home">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 3.5H16.5L21.5 8.5V23C21.5 23.8284 20.8284 24.5 20 24.5H7C6.17157 24.5 5.5 23.8284 5.5 23V5C5.5 4.17157 6.17157 3.5 7 3.5Z" stroke="#f1f5f9" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16.5 3.5V8.5H21.5" fill="rgba(245, 158, 11, 0.25)" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="9" y1="12" x2="16" y2="12" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M9.2 17.5L12.2 20.5L18.2 14.5" stroke="#f1f5f9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="footer-wordmark-text">Smart<span class="footer-wordmark-accent">Doc</span></span>
+        </a>
+        <div class="footer-system-meta">
+          <p class="footer-system-title">SmartDoc Assessment Kiosk System</p>
+          <p class="footer-copyright">&copy; 2026 SmartDoc System. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3 class="footer-col-heading">KIOSK &amp; SCANNING</h3>
+          <ul class="footer-link-list">
+            <li><a href="#scan-guides" data-footer-topic="scan-guides">Scan Guides</a></li>
+            <li><a href="#feeder-troubleshooting" data-footer-topic="feeder-troubleshooting">Feeder Troubleshooting</a></li>
+            <li><a href="#resolution-workflow" data-footer-topic="resolution-workflow">Resolution Workflow</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-heading">CLASS LEDGERS</h3>
+          <ul class="footer-link-list">
+            <li><a href="#ledger-formats" data-footer-topic="ledger-formats">Ledger Formats</a></li>
+            <li><a href="#formula-preservation" data-footer-topic="formula-preservation">Formula Preservation</a></li>
+            <li><a href="#bulk-csv-upload" data-footer-topic="bulk-csv-upload">Bulk CSV Upload</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-heading">AI ASSISTANT</h3>
+          <ul class="footer-link-list">
+            <li><a href="#supported-queries" data-footer-topic="supported-queries">Supported Queries</a></li>
+            <li><a href="#context-referencing" data-footer-topic="context-referencing">Context Referencing</a></li>
+            <li><a href="#ai-system-concerns" data-footer-topic="ai-system-concerns">AI System Concerns</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-heading">SUPPORT &amp; PRIVACY</h3>
+          <ul class="footer-link-list">
+            <li><a href="#data-privacy-compliance" data-footer-topic="data-privacy-compliance">Data Privacy Compliance</a></li>
+            <li><a href="#technical-support-ticket" data-footer-topic="technical-support-ticket">Technical Support Ticket</a></li>
+            <li><a href="#it-helpdesk-diagnostics" data-footer-topic="it-helpdesk-diagnostics">IT Helpdesk &amp; Diagnostics</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="portal-footer-bottom">
+      <nav class="footer-legal-links" aria-label="Legal and Privacy Policies">
+        <a href="#terms" data-footer-topic="terms">Terms</a>
+        <a href="#privacy" data-footer-topic="privacy">Privacy</a>
+        <a href="#cookies" data-footer-topic="cookies">Cookies</a>
+        <a href="#cookie-policy" data-footer-topic="cookie-policy">Cookie Policy</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</div>
+<script type="module" src="js/pages/batches.js"></script>
+<script src="../shared/js/footer-modal.js"></script>
+</body>
+</html>

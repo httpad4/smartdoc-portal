@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account settings · SmartDoc</title>
+  <!-- Paths are relative to this page rather than /shared/... so the same files
+       resolve under FastAPI (/portal/ -> ../shared/) and under a static preview
+       server such as VS Code Live Server, whose document root may be different. -->
+  <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+  <script src="../shared/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../shared/css/fonts.css">
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal ">
+<div class="portal-shell">
+<header class="top-header">
+  <a href="index.html" class="top-brand" aria-label="SmartDoc Home"><span class="wordmark"><svg class="logo-mark" aria-hidden="true"><use href="../shared/img/icons.svg#logo"/></svg><span>Smart<em>Doc</em></span></span></a>
+  <div class="top-header-right">
+    <a class="account-avatar" href="settings.html" aria-label="Account settings" title="Account settings">
+      <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#user-circle"/></svg>
+    </a>
+    <button type="button" class="top-theme-toggle" id="quick-theme-toggle" data-act="theme" aria-label="Toggle color theme" title="Toggle color theme">
+      <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#theme"/></svg>
+    </button>
+    <span class="top-header-divider" aria-hidden="true"></span>
+    <button type="button" class="top-signout" data-act="signout">
+      <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#logout"/></svg>
+      <span>Sign out</span>
+    </button>
+  </div>
+</header>
+<div class="app app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="SmartDoc navigation">
+    <nav class="sidebar-nav" aria-label="Main">
+      <a class="nav-item" href="index.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-home"/></svg><span>Home</span></a>
+      <a class="nav-item" href="batches.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-batches"/></svg><span>Scanned batches</span></a>
+      <a class="nav-item" href="ledgers.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-ledgers"/></svg><span>Class ledgers</span></a>
+      <a class="nav-item" href="assistant.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#robot"/></svg><span>AI assistant</span></a>
+      <a class="nav-item" href="audit.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-audit"/></svg><span>Logs &amp; audit</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="nav-item" href="settings.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-settings"/></svg><span>Account settings</span></a>
+    </div>
+  </aside>
+  <main class="content main-workspace" id="content">
+    <header class="page-head"><div><h1>Account settings</h1>
+      <p class="muted">Manage your profile, kiosk PIN, class sections and appearance.</p></div></header>
+    <div class="grid-2">
+      <form class="card" id="profile-form" novalidate><h3>Profile</h3><div class="field-error" hidden></div>
+        <label class="field"><span>Full name</span><input class="input" name="full_name" placeholder="e.g. Full name" required></label>
+        <label class="field"><span>Email</span><input class="input" type="email" name="email" placeholder="name@university.edu" required></label>
+        <label class="field"><span>Department</span><input class="input" name="department" placeholder="username"></label>
+        <button class="btn" type="submit">Save profile</button></form>
+      <form class="card" id="security-form" novalidate><h3>Security</h3><div class="field-error" hidden></div>
+        <label class="field"><span>Current password</span><input class="input" type="password" name="current_password" autocomplete="current-password" required></label>
+        <label class="field"><span>New password (optional)</span><input class="input" type="password" name="new_password" autocomplete="new-password"></label>
+        <label class="field"><span>New kiosk PIN, 6 digits (optional)</span><input class="input" type="password" name="new_pin" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+        <button class="btn" type="submit">Update</button></form>
+    </div>
+    <div class="grid-2">
+      <section class="card" aria-label="Class sections"><h3>Class sections</h3>
+        <div class="section-chip-row">
+          <div class="chips" id="section-chip-list"></div>
+          <span class="empty-inline-hint" id="section-empty-hint">No class sections assigned yet.</span>
+        </div>
+        <form class="add-section-row" id="add-section">
+          <input class="input section-input" name="course_code" placeholder="Section, e.g. BSCpE 3-B" aria-label="Section name" required>
+          <input class="input section-title-input" name="course_title" placeholder="Course title" aria-label="Course title">
+          <button class="btn btn-secondary" type="submit">+ Add section</button>
+        </form>
+        <div class="import-section-block" id="import-class-list">
+          <h3>Import class list</h3>
+          <p class="muted small mb-sm">CSV with one student per line: <code>student number, full name</code></p>
+          <div class="import-controls-row">
+            <select class="input" id="roster-section" aria-label="Section"></select>
+            <input class="input" type="file" id="roster-file" accept=".csv,.txt" aria-label="Class list file">
+            <button class="btn btn-secondary" id="roster-go" type="button">Import</button>
+          </div>
+        </div>
+      </section>
+      <section class="card" aria-label="Appearance"><h3>Appearance</h3>
+        <div class="seg" data-theme-seg>
+          <button type="button" data-theme-value="light" id="seg-light"><svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#sun"/></svg> Light</button>
+          <button type="button" data-theme-value="dark" id="seg-dark"><svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#moon"/></svg> Dark</button></div>
+        <p class="muted small mt-sm">Applies to this portal in your browser.</p></section>
+    </div>
+    <section class="card" id="admin-card" hidden aria-label="Instructor accounts"><h3>Instructor accounts</h3>
+      <p class="muted small mb-sm">Locked out? Hand an instructor a temporary password. It replaces theirs immediately, and they can change it after signing in.</p>
+      <div class="table-wrap">
+        <table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr></thead>
+          <tbody id="instructors"></tbody></table>
+      </div>
+      <div id="temp-password" hidden></div>
+    </section>
+  </main>
+</div>
+<!-- Institutional Portal Footer (FR-28) -->
+<footer class="portal-footer" role="contentinfo">
+  <div class="portal-footer-inner">
+    <div class="portal-footer-top">
+      <div class="footer-brand-block">
+        <a href="index.html" class="footer-wordmark" aria-label="SmartDoc Home">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 3.5H16.5L21.5 8.5V23C21.5 23.8284 20.8284 24.5 20 24.5H7C6.17157 24.5 5.5 23.8284 5.5 23V5C5.5 4.17157 6.17157 3.5 7 3.5Z" stroke="#f1f5f9" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16.5 3.5V8.5H21.5" fill="rgba(245, 158, 11, 0.25)" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="9" y1="12" x2="16" y2="12" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M9.2 17.5L12.2 20.5L18.2 14.5" stroke="#f1f5f9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="footer-wordmark-text">Smart<span class="footer-wordmark-accent">Doc</span></span>
+        </a>
+        <div class="footer-system-meta">
+          <p class="footer-system-title">SmartDoc Assessment Kiosk System</p>
+          <p class="footer-copyright">&copy; 2026 SmartDoc System. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3 class="footer-col-heading">KIOSK &amp; SCANNING</h3>
+          <ul class="footer-link-list">
+            <li><a href="#scan-guides" data-footer-topic="scan-guides">Scan Guides</a></li>
+            <li><a href="#feeder-troubleshooting" data-footer-topic="feeder-troubleshooting">Feeder Troubleshooting</a></li>
+            <li><a href="#resolution-workflow" data-footer-topic="resolution-workflow">Resolution Workflow</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-heading">CLASS LEDGERS</h3>
+          <ul class="footer-link-list">
+            <li><a href="#ledger-formats" data-footer-topic="ledger-formats">Ledger Formats</a></li>
+            <li><a href="#formula-preservation" data-footer-topic="formula-preservation">Formula Preservation</a></li>
+            <li><a href="#bulk-csv-upload" data-footer-topic="bulk-csv-upload">Bulk CSV Upload</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-heading">AI ASSISTANT</h3>
+          <ul class="footer-link-list">
+            <li><a href="#supported-queries" data-footer-topic="supported-queries">Supported Queries</a></li>
+            <li><a href="#context-referencing" data-footer-topic="context-referencing">Context Referencing</a></li>
+            <li><a href="#ai-system-concerns" data-footer-topic="ai-system-concerns">AI System Concerns</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-heading">SUPPORT &amp; PRIVACY</h3>
+          <ul class="footer-link-list">
+            <li><a href="#data-privacy-compliance" data-footer-topic="data-privacy-compliance">Data Privacy Compliance</a></li>
+            <li><a href="#technical-support-ticket" data-footer-topic="technical-support-ticket">Technical Support Ticket</a></li>
+            <li><a href="#it-helpdesk-diagnostics" data-footer-topic="it-helpdesk-diagnostics">IT Helpdesk &amp; Diagnostics</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="portal-footer-bottom">
+      <nav class="footer-legal-links" aria-label="Legal and Privacy Policies">
+        <a href="#terms" data-footer-topic="terms">Terms</a>
+        <a href="#privacy" data-footer-topic="privacy">Privacy</a>
+        <a href="#cookies" data-footer-topic="cookies">Cookies</a>
+        <a href="#cookie-policy" data-footer-topic="cookie-policy">Cookie Policy</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</div>
+<script type="module" src="js/pages/settings.js"></script>
+<script src="../shared/js/footer-modal.js"></script>
+</body>
+</html>

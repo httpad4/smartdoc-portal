@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · SmartDoc</title>
+  <!-- Paths are relative to this page rather than /shared/... so the same files
+       resolve under FastAPI (/portal/ -> ../shared/) and under a static preview
+       server such as VS Code Live Server, whose document root may be different. -->
+  <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+  <script src="../shared/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../shared/css/fonts.css">
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal on-page">
+<main class="auth-wrap">
+  <section class="card auth-card is-wide" aria-labelledby="t">
+    <span id="brand"></span>
+    <h1 id="t">Create your account</h1>
+    <p class="muted">Set up your profile, kiosk PIN and class sections.</p>
+    <form id="register-form" class="form-top" novalidate>
+      <div class="field-error" id="error" role="alert" hidden></div>
+      <div class="form-grid">
+        <label class="field"><span>Full name</span><input class="input" name="full_name" autocomplete="name" required></label>
+        <label class="field"><span>Email</span><input class="input" type="email" name="email" autocomplete="email" required></label>
+        <label class="field"><span>Username</span><input class="input" name="username" autocomplete="username" required></label>
+        <label class="field"><span>Department</span><input class="input" name="department"></label>
+        <label class="field"><span>Password (8+ characters)</span><input class="input" type="password" name="password" autocomplete="new-password" required></label>
+        <label class="field"><span>Confirm password</span><input class="input" type="password" name="password2" autocomplete="new-password" required></label>
+        <label class="field"><span>Kiosk PIN (6 digits)</span><input class="input" type="password" name="pin" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
+        <label class="field"><span>Confirm PIN</span><input class="input" type="password" name="pin2" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
+      </div>
+      <label class="field" id="invite-row" hidden><span>Invitation code</span><input class="input" name="invite_code" autocomplete="off"></label>
+      <fieldset class="field plain-fieldset">
+        <legend class="muted small">Class sections</legend>
+        <div class="chips" id="chips" aria-live="polite"></div>
+        <div class="search-row mt-sm">
+          <input class="input" id="sec-code" placeholder="Section, e.g. BSCpE 3-A" aria-label="Section name">
+          <input class="input" id="sec-title" placeholder="Course title (optional)" aria-label="Course title">
+          <button class="btn btn-secondary" type="button" id="sec-add">Add</button>
+        </div>
+      </fieldset>
+      <button class="btn btn-block" type="submit">Create account</button>
+    </form>
+    <p class="foot">Already registered? <a href="login.html">Sign in</a></p>
+  </section>
+</main>
+<script type="module" src="js/pages/register.js"></script>
+</body>
+</html>

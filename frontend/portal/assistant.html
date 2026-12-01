@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI assistant · SmartDoc</title>
+    <!-- Paths are relative to this page rather than /shared/... so the same files
+         resolve under FastAPI (/portal/ -> ../shared/) and under a static preview
+         server such as VS Code Live Server, whose document root may be different. -->
+    <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml" />
+    <script src="../shared/js/theme-init.js"></script>
+    <link rel="stylesheet" href="../shared/css/fonts.css" />
+    <link rel="stylesheet" href="../shared/css/tokens.css" />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/components.css" />
+    <link rel="stylesheet" href="css/portal.css" />
+  </head>
+  <body class="portal">
+    <div class="portal-shell">
+      <header class="top-header">
+        <a href="index.html" class="top-brand" aria-label="SmartDoc Home"><span class="wordmark"><svg class="logo-mark" aria-hidden="true"><use href="../shared/img/icons.svg#logo"/></svg><span>Smart<em>Doc</em></span></span></a>
+        <div class="top-header-right">
+          <a class="account-avatar" href="settings.html" aria-label="Account settings" title="Account settings">
+            <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#user-circle"/></svg>
+          </a>
+          <button type="button" class="top-theme-toggle" id="quick-theme-toggle" data-act="theme" aria-label="Toggle color theme" title="Toggle color theme">
+            <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#theme"/></svg>
+          </button>
+          <span class="top-header-divider" aria-hidden="true"></span>
+          <button type="button" class="top-signout" data-act="signout">
+            <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#logout"/></svg>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </header>
+      <div class="app app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="SmartDoc navigation">
+          <nav class="sidebar-nav" aria-label="Main">
+            <a class="nav-item" href="index.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-home"/></svg><span>Home</span></a>
+            <a class="nav-item" href="batches.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-batches"/></svg><span>Scanned batches</span></a>
+            <a class="nav-item" href="ledgers.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-ledgers"/></svg><span>Class ledgers</span></a>
+            <a class="nav-item" href="assistant.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#robot"/></svg><span>AI assistant</span></a>
+            <a class="nav-item" href="audit.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-audit"/></svg><span>Logs &amp; audit</span></a>
+          </nav>
+          <div class="sidebar-bottom">
+            <a class="nav-item" href="settings.html"><svg class="icon nav-icon" aria-hidden="true"><use href="../shared/img/icons.svg#nav-settings"/></svg><span>Account settings</span></a>
+          </div>
+        </aside>
+
+      <aside class="history-sidebar" aria-label="Conversation history">
+        <div class="history-header">
+          <h2 class="history-title">Conversation History</h2>
+          <button type="button" class="btn-primary btn-new-chat" id="btn-new-chat">
+            <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#plus"/></svg>
+            New chat
+          </button>
+        </div>
+        <div class="history-list" id="history-list" aria-live="polite">
+          <p class="history-empty">No conversations yet. Start a new chat to query your class records.</p>
+        </div>
+      </aside>
+
+      <main class="chat-workspace main-workspace">
+        <header class="chat-header">
+          <div class="chat-header-left">
+            <span class="assistant-avatar" id="head-avatar">
+              <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#robot"/></svg>
+            </span>
+            <div>
+              <h1 class="chat-title">SmartDoc AI</h1>
+              <p class="chat-subtitle">Ask about your scores in plain language.</p>
+            </div>
+          </div>
+          <span class="readonly-pill">Read-only · your classes only</span>
+        </header>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat" id="chat" aria-live="polite">
+            <div class="chat-empty-state" id="chat-empty">
+              <span class="assistant-avatar">
+                <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#robot"/></svg>
+              </span>
+              <h2>Ask SmartDoc AI</h2>
+              <p>Query your own class records in plain language. Start with a question below.</p>
+              <div class="starter-chips" id="suggest">
+                <button type="button" class="starter-chip" data-q="Summarize latest scanned batch">Summarize latest scanned batch</button>
+                <button type="button" class="starter-chip" data-q="Show flagged records needing review">Show flagged records needing review</button>
+                <button type="button" class="starter-chip" data-q="Check class score distribution">Check class score distribution</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-composer-dock">
+          <form id="chat-form" class="composer-box">
+            <div class="composer-context" id="context-menu" hidden></div>
+            <textarea
+              class="composer-textarea"
+              id="chat-input"
+              name="prompt"
+              rows="2"
+              maxlength="500"
+              autocomplete="off"
+              placeholder="Ask about your class records..."
+              aria-label="Your question"
+            ></textarea>
+            <div class="composer-toolbar">
+              <div class="composer-tools">
+                <button type="button" class="tool-icon-btn" id="btn-attach-context" aria-label="Attach batch context" title="Attach a scanned batch as context">
+                  <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#attach-context"/></svg>
+                </button>
+                <button type="button" class="tool-icon-btn" id="btn-scope-select" aria-label="Choose class section scope" title="Limit the question to one class section">
+                  <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#scope"/></svg>
+                </button>
+                <button type="button" class="tool-icon-btn" id="btn-clear-input" aria-label="Clear prompt" title="Clear the prompt">
+                  <svg class="icon" aria-hidden="true"><use href="../shared/img/icons.svg#close"/></svg>
+                </button>
+              </div>
+              <button type="submit" class="btn-primary" id="btn-send">Send</button>
+            </div>
+          </form>
+          <p class="composer-disclaimer">
+            The assistant can only read your data. It cannot edit or delete anything, or see other instructors’ classes.
+          </p>
+        </div>
+      </main>
+    </div>
+    </div>
+    <script type="module" src="js/pages/assistant.js"></script>
+  </body>
+</html>

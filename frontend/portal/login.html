@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · SmartDoc</title>
+  <!-- Paths are relative to this page rather than /shared/... so the same files
+       resolve under FastAPI (/portal/ -> ../shared/) and under a static preview
+       server such as VS Code Live Server, whose document root may be different. -->
+  <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+  <script src="../shared/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../shared/css/fonts.css">
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="portal on-page login-page">
+<main class="login-split">
+  <section class="login-aside" aria-labelledby="aside-title">
+    <div class="login-art" id="aside-art"></div>
+    <div class="login-aside-text">
+      <h2 id="aside-title">Hybrid Edge-Cloud Assessment Kiosk</h2>
+      <p>Automating document processing with edge computer vision and local pseudonymization.</p>
+    </div>
+  </section>
+
+  <section class="login-main" aria-labelledby="t">
+    <div class="login-box">
+      <span id="brand"></span>
+      <h1 id="t">Faculty sign in</h1>
+      <p class="login-sub">Access your class records securely.</p>
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field-error" id="error" role="alert" hidden></div>
+        <label class="field"><span>Username</span><input class="input" name="username" autocomplete="username" required autofocus></label>
+        <label class="field"><span>Password</span><input class="input" type="password" name="password" autocomplete="current-password" required></label>
+        <div class="login-actions">
+          <label class="login-remember"><input type="checkbox" name="remember"> Remember me on this device</label>
+          <a class="login-forgot" href="forgot.html">Forgot password?</a>
+        </div>
+        <button class="btn btn-block" type="submit">Sign in</button>
+      </form>
+      <p class="foot" id="register-row">No account yet? <a href="register.html">Create account</a></p>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

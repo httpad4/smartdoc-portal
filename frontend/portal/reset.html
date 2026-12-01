@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a new password · SmartDoc</title>
+  <!-- Paths are relative to this page rather than /shared/... so the same files
+       resolve under FastAPI (/portal/ -> ../shared/) and under a static preview
+       server such as VS Code Live Server, whose document root may be different. -->
+  <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+  <script src="../shared/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../shared/css/fonts.css">
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="portal on-page login-page">
+<main class="login-split">
+  <section class="login-aside" aria-labelledby="aside-title">
+    <div class="login-art" id="aside-art"></div>
+    <div class="login-aside-text">
+      <h2 id="aside-title">Hybrid Edge-Cloud Assessment Kiosk</h2>
+      <p>Automating document processing with edge computer vision and local pseudonymization.</p>
+    </div>
+  </section>
+
+  <section class="login-main" aria-labelledby="t">
+    <div class="login-box">
+      <span id="brand"></span>
+      <h1 id="t">Choose a new password</h1>
+      <p class="login-sub">Your reset link works once and expires quickly.</p>
+
+      <form id="reset-form" class="login-form" novalidate hidden>
+        <div class="field-error" role="alert" hidden></div>
+        <label class="field"><span>New password (8+ characters)</span><input class="input" type="password" name="new_password" autocomplete="new-password" required autofocus></label>
+        <label class="field"><span>Confirm new password</span><input class="input" type="password" name="new_password2" autocomplete="new-password" required></label>
+        <button class="btn btn-block" type="submit">Save new password</button>
+      </form>
+
+      <p class="login-note" id="problem" hidden></p>
+      <p class="foot">Need a new link? <a href="forgot.html">Start over</a></p>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/reset.js"></script>
+</body>
+</html>

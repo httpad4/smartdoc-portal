@@ -1,0 +1,8 @@
+# HTTPS for the web portal on your network. Replace smartdoc.local with your server name.
+# Caddy creates and renews a certificate automatically ("tls internal" = its own local CA).
+# Remember to set COOKIE_SECURE=true in /etc/smartdoc.env.
+smartdoc.local {
+	tls internal
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000
+}

@@ -1,0 +1,54 @@
+/* Sign-in page only: split layout with a brand panel and a form panel.
+   Colours reuse the shared tokens, so light and dark keep the SmartDoc brand. */
+.login-page{
+  --login-panel-1:#3f7ad6;      /* lifted tint of the brand navy (--nav) */
+  --login-panel-2:var(--nav);   /* brand navy */
+  --login-field:var(--surface); /* input fill, light and dark */
+}
+
+.login-split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+
+/* ---------- left: brand panel ---------- */
+.login-aside{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:2.2rem;padding:3rem 2.5rem;overflow:hidden;color:#fff;text-align:center;
+  background:radial-gradient(115% 85% at 32% 22%,var(--login-panel-1) 0%,var(--login-panel-2) 78%)}
+.login-art{width:min(90%,34rem);flex:none}
+.login-art svg{display:block;width:100%;height:auto}
+.login-aside h2{font-size:clamp(1.25rem,1.6vw,1.6rem);font-weight:700;letter-spacing:.1px;max-width:30rem}
+.login-aside p{max-width:27rem;margin-top:.5rem;font-size:.98rem;line-height:1.55;color:rgba(255,255,255,.82)}
+
+/* ---------- right: form panel ---------- */
+.login-main{display:grid;place-items:center;padding:3rem 2.5rem;background:var(--bg)}
+.login-box{width:100%;max-width:26rem}
+.login-box .wordmark{font-size:1.5rem}
+.login-box h1{margin:1.5rem 0 .3rem;font-size:clamp(1.6rem,2.4vw,2rem);font-weight:700}
+.login-sub{color:var(--muted)}
+.login-form{margin-top:1.8rem}
+.login-form .field{margin-bottom:1.05rem}
+.login-form .field>span{margin-bottom:.4rem;font-size:.95rem;color:var(--text);opacity:.85}
+.login-form .input{min-height:3.2rem;padding:.7rem .95rem;background:var(--login-field);
+  border:1px solid transparent;border-radius:.7rem}
+.login-form .input:focus-visible{background:var(--bg);border-color:var(--signal)}
+.login-form .btn{margin-top:.5rem;min-height:3.3rem;border-radius:.7rem;font-size:1.02rem;font-weight:700}
+.login-actions{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.15rem 0 .35rem}
+.login-remember{display:inline-flex;align-items:center;gap:.55rem;color:var(--text);font-size:.94rem;cursor:pointer}
+.login-remember input{width:1.15rem;height:1.15rem;margin:0;flex:none;accent-color:var(--btn)}
+.login-forgot{color:var(--accent);font-weight:600;font-size:.94rem;white-space:nowrap;text-decoration:none}
+.login-forgot:hover{text-decoration:underline;text-underline-offset:3px}
+.login-note{margin:.2rem 0 .9rem;color:var(--muted);font-size:.92rem;line-height:1.5}
+/* method picker on the "forgot password" page */
+.login-tabs{display:flex;gap:.35rem;margin-top:1.5rem;padding:.3rem;border:1px solid var(--border);
+  border-radius:.8rem;background:var(--surface)}
+.login-tabs[hidden]{display:none}
+.login-tabs button{flex:1;border:0;background:none;color:var(--text);font:inherit;font-size:.92rem;
+  padding:.6rem .5rem;border-radius:.55rem;cursor:pointer}
+.login-tabs button[aria-selected="true"]{background:var(--btn);color:var(--btn-text);font-weight:700}
+.login-form[hidden]{display:none}
+.login-box .foot{margin-top:1.5rem;text-align:center;color:var(--muted)}
+.login-box .foot a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:880px){
+  .login-split{grid-template-columns:1fr}
+  .login-aside{display:none}
+  .login-main{padding:2.5rem 1.25rem}
+}

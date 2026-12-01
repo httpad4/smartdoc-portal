@@ -1,0 +1,173 @@
+/* Portal layout: three floating panels (top header, sidebar, main workspace)
+   over a subtle canvas. Colours come from shared tokens (FR-28). */
+body.portal{min-height:100vh;background:var(--bg-canvas)}
+:root{--top-header-height:64px;--panel-gap:14px;--panel-radius:16px}
+.portal-shell{min-height:100vh;display:flex;flex-direction:column;gap:var(--panel-gap);padding:var(--panel-gap)}
+/* White (or dark surface in dark mode) so the two-tone sign-in wordmark keeps
+   the same contrast here as on login.html. */
+.top-header{position:sticky;top:var(--panel-gap);z-index:20;height:var(--top-header-height);flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:var(--panel-radius);box-shadow:0 2px 10px rgba(20,30,40,.06)}
+/* One clickable anchor wraps both the logo mark and the wordmark; the children
+   inherit pointer events and have no handlers of their own. */
+.top-brand{display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;white-space:nowrap}
+/* Reuse the shared .wordmark classes from components.css verbatim; only the
+   scope and the login-matching font size are added here. --accent is the deep
+   navy token in light mode and white in dark mode, so Smart stays legible. */
+.top-brand .wordmark{color:var(--accent);font-size:1.5rem}
+/* Right-hand utility cluster: profile, theme toggle, hairline, Sign out. */
+.top-header-right{display:flex;align-items:center;gap:12px}
+.account-avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary)}
+.account-avatar .icon{width:18px;height:18px}
+.top-theme-toggle{width:36px;height:36px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--border-strong);border-radius:50%;background:var(--bg-surface);color:var(--text-primary);cursor:pointer}
+.top-theme-toggle .icon{width:18px;height:18px}
+.top-header-divider{width:1px;height:20px;flex:none;background:var(--border-subtle)}
+.top-signout{height:34px;flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-surface);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer}
+.top-signout .icon{width:15px;height:15px}
+.top-signout:hover{background:var(--surface);color:var(--text-primary)}
+.top-header a:focus-visible,.top-header button:focus-visible{outline-color:var(--amber-500)}
+.app,.app-shell{display:flex;min-height:0;flex:1}
+/* Institutional footer: a fourth, edge-to-edge band below the three panels on
+   the five scrollable pages. The negative side margins cancel the shell inset;
+   assistant.html omits the markup to keep its 100vh chat composer fixed. */
+.portal-footer{flex:none;width:calc(100% + var(--panel-gap) * 2);margin:0 calc(var(--panel-gap) * -1) calc(var(--panel-gap) * -1);background:var(--navy-900);color:var(--footer-text);border-radius:var(--panel-radius) var(--panel-radius) 0 0}
+.portal-footer-inner{max-width:none;margin:0 auto;padding:2rem 1.8rem 1.1rem}
+.portal-footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:2.5rem}
+.footer-brand-block{flex:0 1 18rem;min-width:0}
+.footer-wordmark{display:inline-flex;align-items:center;gap:.6rem;color:var(--footer-text);text-decoration:none}
+.footer-wordmark svg{flex:none;width:32px;height:32px}
+.footer-wordmark-text{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.footer-wordmark-accent{color:var(--amber-500)}
+.footer-system-meta{margin-top:.75rem}
+.footer-system-title{margin:0;font-size:.95rem;font-weight:600;line-height:1.4}
+.footer-copyright{margin:.35rem 0 0;font-size:.8rem;line-height:1.5;color:var(--footer-muted)}
+.footer-columns{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
+.footer-col-heading{margin:0 0 .75rem;font-size:.72rem;font-weight:700;letter-spacing:.09em;color:var(--footer-text)}
+.footer-link-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.footer-link-list a,.footer-legal-links a{color:var(--footer-muted);font-size:.82rem;line-height:1.4;text-decoration:none}
+.footer-link-list a:hover,.footer-legal-links a:hover{color:var(--footer-text);text-decoration:underline;text-underline-offset:3px}
+.footer-wordmark:focus-visible,.footer-link-list a:focus-visible,.footer-legal-links a:focus-visible{outline-color:var(--amber-500)}
+.portal-footer-bottom{margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--footer-rule)}
+.footer-legal-links{display:flex;flex-wrap:wrap;gap:.9rem 1.5rem}
+/* Footer documentation modal (FR-28). Tokens keep it in the active theme, and
+   the dialog is appended only on first use so no hidden markup ships on auth
+   pages or the 100vh assistant workspace. */
+.footer-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(6,10,18,.65);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:20px}
+.footer-modal-backdrop[hidden]{display:none}
+.footer-modal{width:100%;max-width:540px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.footer-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 16px;border-bottom:1px solid var(--border-subtle)}
+.footer-modal-eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--amber-700);margin-bottom:4px}
+:root[data-theme="dark"] .footer-modal-eyebrow{color:var(--amber-500)}
+.footer-modal-title{margin:0;font-size:1.125rem;font-weight:600;color:var(--text-primary);line-height:1.3}
+.footer-modal-close{width:32px;height:32px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.footer-modal-close:hover{background:var(--bg-input);color:var(--text-primary)}
+.footer-modal-body{padding:20px 24px;font-size:.875rem;line-height:1.6;color:var(--text-secondary);max-height:62vh;overflow-y:auto}
+.footer-modal-body p{margin:0 0 12px}
+.footer-modal-body ul,.footer-modal-body ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.footer-modal-body code{padding:2px 6px;border-radius:5px;background:var(--bg-input);border:1px solid var(--border-subtle);font-size:.78rem;color:var(--text-primary)}
+.footer-modal-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 24px;border-top:1px solid var(--border-subtle);background:var(--bg-canvas)}
+.btn-secondary-sm{height:38px;padding:0 16px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-surface);color:var(--text-secondary);font-size:.9rem;font-weight:600;cursor:pointer}
+.btn-secondary-sm:hover{background:var(--bg-chip);color:var(--text-primary)}
+.footer-modal-cta[hidden]{display:none}
+/* Sticky offsets account for the shell inset, header height and both 14px gaps. */
+.sidebar{position:sticky;top:calc(var(--top-header-height) + var(--panel-gap) * 2);height:calc(100vh - var(--top-header-height) - var(--panel-gap) * 3);width:248px;flex-shrink:0;margin-right:var(--panel-gap);display:flex;flex-direction:column;background:var(--nav);color:var(--nav-text);border:1px solid rgba(255,255,255,.08);border-radius:var(--panel-radius);overflow:hidden;box-shadow:0 2px 10px rgba(20,30,40,.06)}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px;padding:18px 12px 8px;overflow-y:auto}
+.nav-item{position:relative;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;color:rgba(255,255,255,.78);text-decoration:none}
+.nav-item .nav-icon{width:17px;height:17px;flex:none}
+.nav-item:hover{background-color:rgba(255,255,255,.07);color:var(--nav-text)}
+.nav-item.active{background-color:rgba(255,255,255,.12);color:var(--nav-text);font-weight:600}
+.nav-item.active::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;background:var(--amber-500);border-radius:0 3px 3px 0}
+.sidebar-bottom{margin-top:auto;padding:8px 12px 16px;border-top:1px solid rgba(255,255,255,.10)}
+.sidebar a:focus-visible,.sidebar button:focus-visible{outline-color:var(--amber-500)}
+/* The third panel begins after the sidebar's 14px right margin. */
+.app-shell > main{flex:1;min-width:0;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--panel-radius);box-shadow:0 2px 10px rgba(20,30,40,.05)}
+.content{flex:1;min-width:0;max-width:1100px;padding:1.6rem 1.8rem 3rem}
+/* The assistant history column is part of the main panel, not a fourth tile. */
+.app-shell > .history-sidebar{position:relative;top:auto;height:auto;background:var(--bg-surface);border:1px solid var(--border-subtle);border-right:0;border-radius:var(--panel-radius) 0 0 var(--panel-radius)}
+.app-shell > main.chat-workspace{height:auto;min-height:0;border-left:0;border-radius:0 var(--panel-radius) var(--panel-radius) 0}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.page-head h1{font-size:1.4rem}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.actions-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.grid-2,.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid-2>.card{margin-top:1rem}
+.search-row{display:flex;gap:.5rem;margin-bottom:.7rem}
+.small{font-size:.8rem}
+
+/* sign-in and sign-up */
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:1.5rem 1rem;background:linear-gradient(160deg,var(--tint),var(--bg) 55%,var(--soft))}
+.auth-card{width:100%;max-width:25rem;margin:0;padding:1.8rem}
+.auth-card.is-wide{max-width:34rem}
+.auth-card h1{font-size:1.35rem;margin:.9rem 0 .2rem}
+.auth-card .wordmark{font-size:1.3rem}
+.auth-card .foot{text-align:center;margin-top:1rem;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 .9rem}
+
+/* review */
+.scan{margin:0;min-height:11rem;display:grid;place-items:center;overflow:hidden;border:1px dashed var(--muted);border-radius:10px;background:var(--surface);color:var(--muted);text-align:center;padding:.5rem}
+.scan img{max-width:100%;height:auto;border-radius:6px}
+.input.is-low{border-color:var(--signal);background:var(--soft);color:var(--soft-text)}
+.link-cell{border:0;background:none;color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:0}
+
+/* ledgers */
+.ledger{display:grid;grid-template-columns:15rem 1fr;gap:1rem;align-items:start}
+.ledger>.card{margin-top:1rem}
+.tree-year>strong{display:block;margin:.2rem 0 .3rem;color:var(--accent)}
+.tree-course{margin:0 0 .7rem .8rem}
+.tree-course ul{list-style:none;margin:.2rem 0 0;padding-left:.8rem}
+.tree-leaf{border:0;background:none;padding:.15rem .5rem;border-radius:6px;text-align:left}
+.tree-leaf[aria-current="true"]{background:var(--btn);color:var(--btn-text)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.7rem}
+
+/* AI assistant */
+.avatar{width:2.4rem;height:2.4rem;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--soft-text)}
+.avatar .icon{width:1.4rem;height:1.4rem}
+.chat{display:flex;flex-direction:column;gap:.9rem}
+.msg{display:flex;gap:.6rem;max-width:94%}
+.msg.is-user{align-self:flex-end;flex-direction:row-reverse}
+.bubble{min-width:0;border-radius:14px;padding:.7rem .9rem;background:var(--tint);color:var(--text)}
+.msg.is-user .bubble{background:var(--btn);color:var(--btn-text);border:1px solid var(--btn-edge)}
+.bubble p{margin-bottom:.5rem}
+.bubble>*:last-child{margin-bottom:0}
+.bubble .checks{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.bubble .checks .tag{background:var(--bg);border:1px solid var(--border)}
+.bubble .table-wrap{background:var(--bg);border-radius:8px;margin:.6rem 0}
+pre.sql{margin:0;padding:.7rem;overflow-x:auto;border:1px solid var(--border);border-left:4px solid var(--btn);border-radius:8px;background:var(--surface);color:var(--text);font:.8rem/1.5 ui-monospace,Consolas,monospace}
+.suggest{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.suggest button{border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:.35rem .8rem;font-size:.85rem}
+.ask{display:flex;gap:.5rem;margin-top:.7rem}
+.ask .input{flex:1}
+
+@media (max-width:900px){
+  .app,.app-shell{flex-direction:column}
+  .top-header{padding:0 14px}
+  .top-header-right{gap:8px}
+  .top-signout{padding:0 8px}
+  .portal-footer-inner{padding:1.6rem 1.2rem 1rem}
+  .portal-footer-top{flex-direction:column;gap:1.5rem}
+  .footer-brand-block{flex:1 1 auto}
+  .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .sidebar{position:static;width:100%;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;margin-right:0;margin-bottom:var(--panel-gap);border:1px solid rgba(255,255,255,.08);padding:6px 8px}
+  .sidebar-nav{flex-direction:row;flex:1 1 100%;order:2;padding:0;overflow-x:auto;overscroll-behavior-x:contain}
+  .sidebar-bottom{order:3;margin:0;width:100%;padding:4px 8px;border-top:0;display:flex;align-items:center;gap:10px}
+  .nav-item{white-space:nowrap}
+  .nav-item.active::before{top:auto;right:8px;bottom:0;left:8px;width:auto;height:3px;border-radius:3px 3px 0 0}
+  .content{padding:1.1rem}
+  .grid-2,.split,.ledger,.form-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  /* The history column is hidden here, so the main panel gets its full radius. */
+  .app-shell > .chat-workspace{height:auto;min-height:0}
+  .app-shell > main.chat-workspace{border-left:1px solid var(--border-subtle);border-radius:var(--panel-radius)}
+}
+@media (max-width:560px){
+  .portal-footer-inner{padding:1.4rem 1rem .9rem}
+  .footer-columns{grid-template-columns:1fr;gap:1rem}
+  .footer-legal-links{gap:.6rem 1rem}
+}
+
+/* spacing helpers */
+.form-top{margin-top:1.1rem}
+.mt-1{margin-top:1.1rem}.mt-sm{margin-top:.6rem}.mb-sm{margin-bottom:.7rem}
+.plain-fieldset{border:0;padding:0;margin:0 0 .8rem}
+.plain-fieldset legend{padding:0;margin-bottom:.25rem}
+.head-with-icon{display:flex;align-items:center;gap:.8rem}
+.input-short{max-width:12rem}

@@ -1,0 +1,71 @@
+/* Design tokens. Change colours here and both the kiosk and the portal update. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;          /* page background */
+  --surface:#f3f7fc;     /* inputs, quiet panels */
+  --tint:#e6effa;        /* light-blue fills, tags */
+  --border:#dce5ef;
+  --text:#16263a;
+  --muted:#5d6f83;
+  /* Aliases used by the shared empty-state classes; they follow the theme tokens. */
+  --text-primary:var(--text);
+  --text-muted:var(--muted);
+  /* Assistant workspace aliases (FR-31); all follow the theme tokens above. */
+  --bg-canvas:var(--surface);
+  --bg-surface:var(--bg);
+  --bg-input:var(--surface);
+  --bg-chip:var(--tint);
+  --text-secondary:var(--text);
+  --text-chip:var(--accent);
+  --border-subtle:var(--border);
+  --border-strong:#b9c7d8;
+  --navy-800:var(--btn);
+  --navy-800-hover:#0f223d;
+  /* Institutional footer palette. Dark mode remaps these to the page tokens
+     below so the band follows the theme instead of staying deep navy (FR-28). */
+  --navy-900:#0f223d;
+  --footer-text:#f1f5f9;
+  --footer-muted:#b9c7d2;
+  --footer-rule:rgba(255,255,255,.18);
+  --amber-50:var(--soft);
+  --amber-100:var(--soft);
+  --amber-700:var(--soft-text);
+  --focus-ring:rgba(27,58,107,.18);
+  --nav:#1b3a6b;         /* navbar and sidebar */
+  --nav-text:#ffffff;
+  --btn:#1b3a6b;         /* primary button */
+  --btn-text:#ffffff;
+  --btn-edge:transparent;
+  --soft:#fff1e2;        /* lightest orange: secondary button, warnings */
+  --soft-edge:#ffd9b3;
+  --soft-text:#a3470a;   /* darkest orange */
+  --accent:#1b3a6b;      /* links and tags on the page background */
+  --signal:#e8862e;      /* alert stripe, logo accent */
+  --amber-500:var(--signal); /* top-header wordmark accent (FR-28) */
+  --scrim:rgba(20,30,40,.45);
+  --shadow:0 8px 24px rgba(20,30,40,.18);
+  --font:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14171a;
+  --surface:#1c2024;
+  --tint:#222a33;
+  --border:#2c333a;
+  --text:#ffffff;        /* all text outside buttons turns white */
+  --muted:#bcc7d2;
+  --nav:#1a1d21;         /* navbar turns light black, close to the background */
+  --btn-edge:#37588f;    /* keeps the dark-blue button visible on a dark page */
+  --accent:#ffffff;
+  --border-strong:#46515e;
+  --text-chip:var(--text);
+  --focus-ring:rgba(96,150,230,.35);
+  /* The footer uses the same surface, text, muted and border colours as the
+     rest of the dark portal; only light mode keeps the institutional navy. */
+  --navy-900:var(--bg-surface);
+  --footer-text:var(--text);
+  --footer-muted:var(--muted);
+  --footer-rule:var(--border);
+  --scrim:rgba(0,0,0,.6);
+  --shadow:0 8px 24px rgba(0,0,0,.5);
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset password · SmartDoc</title>
+  <!-- Paths are relative to this page rather than /shared/... so the same files
+       resolve under FastAPI (/portal/ -> ../shared/) and under a static preview
+       server such as VS Code Live Server, whose document root may be different. -->
+  <link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+  <script src="../shared/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../shared/css/fonts.css">
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="portal on-page login-page">
+<main class="login-split">
+  <section class="login-aside" aria-labelledby="aside-title">
+    <div class="login-art" id="aside-art"></div>
+    <div class="login-aside-text">
+      <h2 id="aside-title">Hybrid Edge-Cloud Assessment Kiosk</h2>
+      <p>Automating document processing with edge computer vision and local pseudonymization.</p>
+    </div>
+  </section>
+
+  <section class="login-main" aria-labelledby="t">
+    <div class="login-box">
+      <span id="brand"></span>
+      <h1 id="t">Reset your password</h1>
+      <p class="login-sub">Choose how you would like to prove it is you.</p>
+
+      <div class="login-tabs" id="tabs" role="tablist" hidden>
+        <button type="button" role="tab" data-tab="email">Email me a link</button>
+        <button type="button" role="tab" data-tab="pin">Use my kiosk PIN</button>
+      </div>
+
+      <form id="email-form" class="login-form" novalidate hidden>
+        <div class="field-error" role="alert" hidden></div>
+        <p class="login-note">We will email a one-time link to the address on your account.</p>
+        <label class="field"><span>Username or email</span><input class="input" name="identifier" autocomplete="username" required></label>
+        <button class="btn btn-block" type="submit">Email me a reset link</button>
+      </form>
+
+      <form id="pin-form" class="login-form" novalidate hidden>
+        <div class="field-error" role="alert" hidden></div>
+        <p class="login-note">Your kiosk PIN is the 6-digit code you use at the scanner.</p>
+        <label class="field"><span>Username</span><input class="input" name="username" autocomplete="username" required></label>
+        <label class="field"><span>Kiosk PIN (6 digits)</span><input class="input" type="password" name="pin" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
+        <label class="field"><span>New password (8+ characters)</span><input class="input" type="password" name="new_password" autocomplete="new-password" required></label>
+        <label class="field"><span>Confirm new password</span><input class="input" type="password" name="new_password2" autocomplete="new-password" required></label>
+        <button class="btn btn-block" type="submit">Set a new password</button>
+      </form>
+
+      <p class="foot">Remembered it? <a href="login.html">Back to sign in</a></p>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/pages/forgot.js"></script>
+</body>
+</html>

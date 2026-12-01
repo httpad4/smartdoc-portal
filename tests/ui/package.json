@@ -1,0 +1,7 @@
+{
+  "name": "smartdoc-ui-smoke",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node smoke.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0", "jsdom": "^26.0.0" }
+}
