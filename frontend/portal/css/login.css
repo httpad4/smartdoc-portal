@@ -52,3 +52,68 @@
   .login-aside{display:none}
   .login-main{padding:2.5rem 1.25rem}
 }
+
+/* ---------- sign-in page refresh (scoped to login.html) ----------
+   forgot.html and reset.html share the rules above; these overrides only apply
+   to the sign-in page so its two-column marketing/form treatment stands alone. */
+.login-page--signin{
+  /* Light-only palette keeps the sign-in form legible even when the user's
+     saved portal theme is dark; the wordmark still consumes shared tokens. */
+  --accent:#1b396b;
+  --btn:#1b396b;
+  --btn-edge:#1b396b;
+  --btn-text:#ffffff;
+  --signal:#e58a35;
+  --text:#16263a;
+  --muted:#5d6b80;
+  --bg:#ffffff;
+  --surface:#f3f6fa;
+  --border:#e3e9f2;
+  color-scheme:light;
+  color:var(--text);
+  background:var(--bg);
+}
+.login-page--signin .login-split{display:flex;flex-wrap:wrap;min-height:100vh}
+.login-page--signin .login-aside{
+  display:flex;flex:1 1 560px;min-width:0;padding:48px 24px;gap:32px;
+  background:#102a52;color:#ffffff;text-align:center;
+}
+.login-page--signin .login-art{width:100%;max-width:500px}
+.login-page--signin .login-aside-text{max-width:520px}
+.login-page--signin .login-aside h2{margin:0;font-size:29px;font-weight:700;line-height:1.3;color:#ffffff}
+.login-page--signin .login-aside p{margin:12px 0 0;font-size:18px;line-height:1.5;color:#d5deee;max-width:520px}
+.login-page--signin .login-main{
+  display:flex;align-items:center;justify-content:center;
+  flex:1 1 480px;min-width:0;padding:48px 24px;background:#ffffff;
+}
+.login-page--signin .login-box{
+  width:100%;max-width:468px;color:var(--text);
+  font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.login-page--signin .login-box .wordmark{font-size:1.5rem}
+.login-page--signin .login-box h1{margin:24px 0 8px;font-size:36px;font-weight:700;line-height:1.2}
+.login-page--signin .login-sub{font-size:17px;line-height:1.5;color:#5d6b80}
+.login-page--signin .login-form{margin-top:28px}
+.login-page--signin .login-form .field{margin-bottom:18px}
+.login-page--signin .login-form .field>span{margin-bottom:8px;font-size:15px;color:var(--text)}
+.login-page--signin .login-form .input{
+  height:56px;min-height:56px;padding:0 16px;
+  background:#f3f6fa;border:1px solid #e3e9f2;border-radius:12px;color:var(--text);
+}
+.login-page--signin .login-form .input:focus-visible{background:#f3f6fa;border-color:#e3e9f2}
+.login-page--signin .login-form .btn{
+  width:100%;height:60px;min-height:60px;margin-top:8px;
+  background:#1b396b;border:1px solid #1b396b;border-radius:12px;
+  color:#ffffff;font-size:18px;font-weight:700;
+}
+.login-page--signin .login-actions{flex-wrap:wrap;margin:4px 0 20px}
+.login-page--signin .login-remember{font-size:15px;color:var(--text)}
+.login-page--signin .login-forgot{color:#1b396b;font-size:15px;font-weight:600}
+.login-page--signin .login-box .foot{margin-top:24px;color:#5d6b80}
+.login-page--signin .login-box .foot a{color:#1b396b}
+/* Visible keyboard and pointer focus ring required on the sign-in controls. */
+.login-page--signin input:focus,
+.login-page--signin :is(button,a):focus-visible{
+  outline:3px solid #d9861f;
+  outline-offset:2px;
+}
