@@ -16,10 +16,10 @@
   <link rel="stylesheet" href="css/portal.css">
   <link rel="stylesheet" href="css/login.css">
 </head>
-<body class="portal on-page login-page">
+<body class="portal on-page login-page login-page--signin">
 <main class="login-split">
   <section class="login-aside" aria-labelledby="aside-title">
-    <div class="login-art" id="aside-art"></div>
+    <div class="login-art" id="aside-art" data-art="signin"></div>
     <div class="login-aside-text">
       <h2 id="aside-title">Hybrid Edge-Cloud Assessment Kiosk</h2>
       <p>Automating document processing with edge computer vision and local pseudonymization.</p>
@@ -33,8 +33,8 @@
       <p class="login-sub">Access your class records securely.</p>
       <form id="login-form" class="login-form" novalidate>
         <div class="field-error" id="error" role="alert" hidden></div>
-        <label class="field"><span>Username</span><input class="input" name="username" autocomplete="username" required autofocus></label>
-        <label class="field"><span>Password</span><input class="input" type="password" name="password" autocomplete="current-password" required></label>
+        <label class="field" for="login-username"><span>Username</span><input class="input" id="login-username" name="username" autocomplete="username" required autofocus></label>
+        <label class="field" for="login-password"><span>Password</span><input class="input" id="login-password" type="password" name="password" autocomplete="current-password" required></label>
         <div class="login-actions">
           <label class="login-remember"><input type="checkbox" name="remember"> Remember me on this device</label>
           <a class="login-forgot" href="forgot.html">Forgot password?</a>
